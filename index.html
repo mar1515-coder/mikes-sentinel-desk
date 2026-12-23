@@ -241,7 +241,25 @@ Recorded: ${x.date||'Unknown'}`).join('\n\n'):'None';
 }
 $('reportBtn').onclick=()=>show('reportOut',report());
 $('downloadBtn').onclick=()=>{const u=URL.createObjectURL(new Blob([report()],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='sentinel-grc-incident-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
-$('printBtn').onclick=()=>{const w=window.open('','_blank','noopener,noreferrer');if(!w)return show('reportOut','The browser blocked the print window.');w.document.title='GRC Incident Report';w.document.body.innerHTML='<pre style="white-space:pre-wrap;font-family:Segoe UI,sans-serif">'+report().replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</pre>';w.onload=()=>w.print()};
+$('printBtn').onclick=()=>{
+  const text=report();
+  show('reportOut',text);
+  const escapeHtml=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const iframe=document.createElement('iframe');
+  iframe.setAttribute('title','Printable GRC incident report');
+  iframe.setAttribute('aria-hidden','true');
+  iframe.style.cssText='position:fixed;left:-10000px;top:0;width:8.5in;height:11in;border:0;';
+  const remove=()=>iframe.remove();
+  const printFrame=()=>{
+    if(!iframe.contentWindow)return remove();
+    iframe.contentWindow.addEventListener('afterprint',remove,{once:true});
+    iframe.contentWindow.focus();
+    iframe.contentWindow.print();
+  };
+  iframe.onload=()=>setTimeout(printFrame,100);
+  iframe.srcdoc=`<!doctype html><html><head><meta charset="utf-8"><title>GRC Incident Report</title><style>@page{margin:.6in}body{margin:0;color:#111;font:12pt/1.45 "Segoe UI",Arial,sans-serif}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:"Segoe UI",Arial,sans-serif;margin:0}</style></head><body><pre>${escapeHtml(text)}</pre></body></html>`;
+  document.body.appendChild(iframe);
+};
 render();
 </script>
 </body>
