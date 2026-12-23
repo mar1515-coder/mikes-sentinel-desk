@@ -1,4 +1,4 @@
-# Mike's Sentinel Desk 3.1
+# Mike's Sentinel Desk 3.2
 
 **An interactive cybersecurity toolkit for practicing security analysis, incident response, and GRC workflows.** Built with HTML, CSS, and JavaScript.
 
@@ -10,7 +10,8 @@
 - **Network and web utilities:** IPv4 subnet calculator and HTTP security-header checks.
 - **JSON formatter and password generator:** Validate event data and create random passwords.
 - **Incident tracker and risk register:** Record investigations, control gaps, and remediation notes.
-- **Report builder:** Export saved findings as a text report.
+- **Structured incident tracker:** Capture incident ID, classification, timeline, scope, evidence, controls, root-cause status, owners, reviewers, and risk scores.
+- **GRC report builder:** Export executive, technical, combined, or risk/control reports as text, printable output, or PDF through the browser print dialog.
 
 ## Try it
 

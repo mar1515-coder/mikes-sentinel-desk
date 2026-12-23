@@ -1,16 +1,248 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mike's Sentinel Desk 3.1</title><style>:root{color-scheme:dark;--bg:#091421;--card:#112338;--edge:#345269;--mint:#62e7cb;--text:#ecf6ff;--muted:#abc2d4}*{box-sizing:border-box}body{margin:0;font:16px/1.55 Segoe UI,system-ui,sans-serif;background:radial-gradient(circle at 90% 0,#1b4252,var(--bg) 55%);color:var(--text)}header{border-bottom:1px solid var(--edge);padding:20px max(18px,calc((100vw - 1150px)/2));color:var(--mint);font-size:1.4rem;font-weight:800}main{max-width:1150px;margin:auto;padding:30px 18px 65px}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;margin:10px 0}h1 span{color:var(--mint)}p{color:var(--muted)}.pill{color:var(--mint);font-size:.8rem;border:1px solid #4b8c80;border-radius:30px;padding:5px 12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}.stat,.nav,.panel{background:var(--card);border:1px solid var(--edge);border-radius:13px;padding:18px}.stat strong{font-size:1.7rem;color:var(--mint);display:block}.stat small{color:var(--muted)}.layout{display:grid;grid-template-columns:240px 1fr;gap:18px}.nav{align-self:start}.nav button{width:100%;display:block;text-align:left;background:transparent;border:1px solid transparent;border-radius:8px;color:var(--text);padding:11px;cursor:pointer}.nav button.active,.nav button:hover{background:#204355;border-color:#3c776e;color:var(--mint)}section.tool{display:none}section.tool.active{display:block}h2{margin:0}label{display:block;margin:13px 0 5px;font-weight:600}textarea,input,select{width:100%;padding:11px;border-radius:8px;border:1px solid #48697d;background:#071725;color:var(--text);font:inherit}textarea{min-height:110px;resize:vertical}input[type=checkbox]{width:auto}.action{border:0;background:var(--mint);color:#06261e;font-weight:800;border-radius:8px;padding:11px 15px;margin:12px 8px 0 0;cursor:pointer}.secondary{background:#294559;color:var(--text);border:1px solid #537588}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#061320;border:1px solid #345065;border-radius:8px;padding:14px;min-height:55px;color:#bff7e9}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}footer{margin-top:28px;color:var(--muted);font-size:.85rem}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid white;outline-offset:2px}@media(max-width:720px){.layout,.stats,.row{grid-template-columns:1fr}.nav{display:grid;grid-template-columns:repeat(2,1fr)}}</style></head><body><header>◈ MIKE'S SENTINEL DESK 3.1</header><main><div class="pill">LOCAL-FIRST • DEFENSIVE • INTERACTIVE</div><h1>Investigate. Document.<br><span>Strengthen security.</span></h1><p>Practical browser-based security utilities and local investigation workflows. No malware inspection, file execution, or external requests.</p><div class="stats"><div class="stat"><strong>10</strong><small>Interactive modules</small></div><div class="stat"><strong id="ic">0</strong><small>Saved incidents</small></div><div class="stat"><strong id="rc">0</strong><small>Saved risk findings</small></div></div><div class="layout"><nav class="nav" aria-label="Modules"><button class="active" data-tab="home">◈ Dashboard</button><button data-tab="hash">01 / SHA-256 Hash</button><button data-tab="logs">02 / Log Triage</button><button data-tab="ioc">03 / IOC Formatter</button><button data-tab="cidr">04 / Subnet Calculator</button><button data-tab="headers">05 / HTTP Headers</button><button data-tab="json">06 / JSON Formatter</button><button data-tab="password">07 / Password Maker</button><button data-tab="incidents">08 / Incident Tracker</button><button data-tab="risks">09 / Risk Register</button><button data-tab="report">10 / Report Builder</button></nav><div class="panel"><section class="tool active" id="home"><h2>Welcome to the workbench</h2><p>Version 3.1 restores the original SHA-256 text and file hashing utility without restoring the malware inspector.</p><pre>Try this workflow:
-1. Calculate a SHA-256 hash for a harmless test file.
-2. Triage sample authentication logs.
-3. Document an incident and a risk finding.
-4. Export a security report.</pre><p>All analysis runs locally. Saved incident and risk records use browser storage and are not encrypted. Use only fictional or sanitized data.</p></section><section class="tool" id="hash"><h2>SHA-256 Hash Calculator</h2><p>Calculate the SHA-256 fingerprint of text or a selected file. The file is read locally, never uploaded or executed. This is <strong>not</strong> a malware scanner. Maximum file size: 20 MB.</p><label for="hashText">Text to hash</label><textarea id="hashText" placeholder="Hello Sentinel Desk"></textarea><button class="action" id="hashTextBtn">Hash text</button><label for="hashFile">Or select a harmless file</label><input type="file" id="hashFile"><button class="action secondary" id="hashFileBtn">Hash selected file</button><pre id="hashOut" aria-live="polite">SHA-256 result appears here.</pre><p>SHA-256 may require HTTPS or localhost depending on browser security context.</p></section><section class="tool" id="logs"><h2>Log Triage</h2><p>Simple keyword counts for sanitized logs, not a full SIEM.</p><label for="logIn">Log lines</label><textarea id="logIn" placeholder="Failed password for user admin"></textarea><button class="action" id="logBtn">Analyze logs</button><button class="action secondary" id="logDemo">Load demo</button><pre id="logOut" aria-live="polite">Results appear here.</pre></section><section class="tool" id="ioc"><h2>IOC Defang / Refang</h2><label for="iocIn">Indicators</label><textarea id="iocIn" placeholder="https://example.com"></textarea><button class="action" id="defang">Defang</button><button class="action secondary" id="refang">Refang</button><pre id="iocOut" aria-live="polite">Results appear here.</pre></section><section class="tool" id="cidr"><h2>IPv4 Subnet Calculator</h2><label for="cidrIn">IPv4/CIDR</label><input id="cidrIn" value="192.168.1.105/24"><button class="action" id="cidrBtn">Calculate</button><pre id="cidrOut" aria-live="polite">Results appear here.</pre></section><section class="tool" id="headers"><h2>HTTP Security Header Review</h2><p>Presence checks only. A present header may still be insecurely configured.</p><label for="headerIn">Response headers</label><textarea id="headerIn" placeholder="content-security-policy: default-src 'self'"></textarea><button class="action" id="headerBtn">Review</button><pre id="headerOut" aria-live="polite">Results appear here.</pre></section><section class="tool" id="json"><h2>JSON Validator & Formatter</h2><label for="jsonIn">JSON</label><textarea id="jsonIn" placeholder='{"event":"login"}'></textarea><button class="action" id="jsonBtn">Validate & format</button><pre id="jsonOut" aria-live="polite">Results appear here.</pre></section><section class="tool" id="password"><h2>Secure Password Generator</h2><label for="passLen">Length (12–64)</label><input id="passLen" type="number" min="12" max="64" value="20"><label><input type="checkbox" id="symbols" checked> Include symbols</label><button class="action" id="passBtn">Generate</button><pre id="passOut" aria-live="polite">Result appears here.</pre></section><section class="tool" id="incidents"><h2>Incident Tracker</h2><div class="row"><div><label for="incTitle">Title</label><input id="incTitle" placeholder="Suspicious sign-in"></div><div><label for="incSeverity">Severity</label><select id="incSeverity"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></div></div><label for="incStatus">Status</label><select id="incStatus"><option>Open</option><option>Investigating</option><option>Contained</option><option>Closed</option></select><label for="incNotes">Notes</label><textarea id="incNotes"></textarea><button class="action" id="incSave">Save incident</button><button class="action secondary" id="incDemo">Add sample</button><pre id="incOut" aria-live="polite">No incidents saved.</pre><button class="action secondary" id="incClear">Clear incidents</button></section><section class="tool" id="risks"><h2>Risk & Remediation Register</h2><div class="row"><div><label for="riskTitle">Finding</label><input id="riskTitle" placeholder="Missing MFA"></div><div><label for="riskLevel">Risk rating</label><select id="riskLevel"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></div></div><label for="riskControl">Control reference</label><input id="riskControl" placeholder="Identity access control"><label for="riskAction">Remediation</label><textarea id="riskAction"></textarea><button class="action" id="riskSave">Save finding</button><button class="action secondary" id="riskDemo">Add sample</button><pre id="riskOut" aria-live="polite">No findings saved.</pre><button class="action secondary" id="riskClear">Clear findings</button></section><section class="tool" id="report"><h2>Security Summary Report</h2><p>Generate a text report from locally saved incidents and risk findings.</p><button class="action" id="reportBtn">Generate report</button><button class="action secondary" id="downloadBtn">Download .txt</button><pre id="reportOut" aria-live="polite">Generate a report to preview it.</pre></section></div></div><footer>Mike's Sentinel Desk 3.1 • Educational prototype • No live monitoring, malware detection, network scanning, or server-side storage.</footer></main><script>
-'use strict';const $=id=>document.getElementById(id),show=(id,t)=>$(id).textContent=t;document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
-async function sha(data){if(!globalThis.crypto?.subtle)throw Error('SHA-256 needs a secure browser context (HTTPS or localhost).');return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('')}$('hashTextBtn').onclick=async()=>{try{show('hashOut',await sha(new TextEncoder().encode($('hashText').value)))}catch(e){show('hashOut',e.message)}};$('hashFileBtn').onclick=async()=>{let f=$('hashFile').files[0];if(!f)return show('hashOut','Select a file first.');if(f.size>20*1024*1024)return show('hashOut','File exceeds 20 MB limit.');try{show('hashOut',`File: ${f.name}\nSize: ${f.size} bytes\nSHA-256: ${await sha(await f.arrayBuffer())}\n\nA hash does not determine whether a file is safe.`)}catch(e){show('hashOut',e.message)}};
-function analyze(){const lines=$('logIn').value.split(/\r?\n/).filter(x=>x.trim());if(!lines.length)return show('logOut','Paste logs first.');const rules=[['Authentication failures',/failed password|login failed|authentication failure|invalid user/i],['Access denied',/access denied|permission denied|403 forbidden/i],['Errors',/\berror\b|\bexception\b|\bfatal\b/i],['Successful sign-ins',/login success|accepted password|authentication succeeded/i]];let hits=lines.filter(x=>rules.slice(0,3).some(([,r])=>r.test(x))).slice(0,8);show('logOut',`Lines analyzed: ${lines.length}\n`+rules.map(([n,r])=>`${n}: ${lines.filter(x=>r.test(x)).length}`).join('\n')+'\n\nSample flagged lines:\n'+(hits.join('\n')||'None')+'\n\nKeyword matches require manual review.')}$('logBtn').onclick=analyze;$('logDemo').onclick=()=>{$('logIn').value='Failed password for admin\nFailed password for admin\npermission denied\nERROR connection timeout\nlogin success';analyze()};
-$('defang').onclick=()=>show('iocOut',$('iocIn').value.replace(/https?:\/\//gi,m=>m.replace(':','[:]')).replace(/\./g,'[.]').replace(/@/g,'[@]')||'Enter indicators.');$('refang').onclick=()=>show('iocOut',$('iocIn').value.replace(/\[\.\]/g,'.').replace(/\[:\]/g,':').replace(/\[@\]/g,'@')||'Enter indicators.');
-function num(s){let a=s.split('.');if(a.length!==4||a.some(v=>!/^(0|[1-9]\d{0,2})$/.test(v)||+v>255))throw Error('Invalid IPv4 address.');return a.reduce((n,v)=>((n<<8)>>>0)+Number(v),0)>>>0}function ip(n){return [24,16,8,0].map(s=>(n>>>s)&255).join('.')}$('cidrBtn').onclick=()=>{try{let a=$('cidrIn').value.trim().split('/');if(a.length!==2||!/^(0|[1-9]\d?)$/.test(a[1])||+a[1]>32)throw Error('Use IPv4/CIDR, for example 192.168.1.10/24.');let p=+a[1],mask=p===0?0:(0xffffffff<<(32-p))>>>0,n=(num(a[0])&mask)>>>0,b=(n|(~mask>>>0))>>>0,total=2**(32-p);show('cidrOut',`Network: ${ip(n)}/${p}\nMask: ${ip(mask)}\nBroadcast: ${ip(b)}\nTotal: ${total.toLocaleString()}\nUsable: ${(p>=31?total:total-2).toLocaleString()}\nRange: ${ip(p>=31?n:n+1)} to ${ip(p>=31?b:b-1)}`)}catch(e){show('cidrOut',e.message)}};
-$('headerBtn').onclick=()=>{let m=new Map();for(let line of $('headerIn').value.split(/\r?\n/)){let i=line.indexOf(':');if(i>0)m.set(line.slice(0,i).trim().toLowerCase(),line.slice(i+1).trim())}if(!m.size)return show('headerOut','Paste response headers first.');show('headerOut',['content-security-policy','strict-transport-security','x-content-type-options','referrer-policy','permissions-policy'].map(k=>(m.has(k)?'PRESENT':'NOT FOUND')+' | '+k+(m.has(k)?'\n  '+m.get(k):'')).join('\n\n')+'\n\nPresence alone does not prove secure configuration.')};$('jsonBtn').onclick=()=>{try{show('jsonOut',JSON.stringify(JSON.parse($('jsonIn').value),null,2))}catch(e){show('jsonOut','Invalid JSON: '+e.message)}};
-function rnd(n){let a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}$('passBtn').onclick=()=>{let n=Number($('passLen').value);if(!Number.isInteger(n)||n<12||n>64)return show('passOut','Choose a whole number between 12 and 64.');try{let g=['abcdefghijkmnopqrstuvwxyz','ABCDEFGHJKLMNPQRSTUVWXYZ','23456789'];if($('symbols').checked)g.push('!@#$%^&*_-+=?');let pool=g.join(''),a=g.map(x=>x[rnd(x.length)]);while(a.length<n)a.push(pool[rnd(pool.length)]);for(let i=a.length-1;i>0;i--){let j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}show('passOut',a.join(''))}catch(e){show('passOut','Secure random generation unavailable: '+e.message)}};
-const get=k=>{try{let x=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(x)?x:[]}catch{return []}},put=(k,x)=>{try{localStorage.setItem(k,JSON.stringify(x));return true}catch{return false}};function render(){let a=get('msd31_inc'),b=get('msd31_risk');$('ic').textContent=a.length;$('rc').textContent=b.length;show('incOut',a.length?a.map((x,i)=>`${i+1}. ${x.title} | ${x.severity} | ${x.status}\n${x.notes}\n${x.date}`).join('\n\n'):'No incidents saved.');show('riskOut',b.length?b.map((x,i)=>`${i+1}. ${x.title} | ${x.level}\nControl: ${x.control}\nAction: ${x.action}\n${x.date}`).join('\n\n'):'No findings saved.')}function inc(t,s,st,n){if(!t.trim())return show('incOut','Enter a title.');let a=get('msd31_inc');a.unshift({title:t.trim().slice(0,140),severity:s,status:st,notes:n.trim().slice(0,3000),date:new Date().toLocaleString()});if(!put('msd31_inc',a))return show('incOut','Browser storage unavailable.');render()}function risk(t,l,c,a){if(!t.trim())return show('riskOut','Enter a title.');let b=get('msd31_risk');b.unshift({title:t.trim().slice(0,140),level:l,control:c.trim().slice(0,200),action:a.trim().slice(0,3000),date:new Date().toLocaleString()});if(!put('msd31_risk',b))return show('riskOut','Browser storage unavailable.');render()}
-$('incSave').onclick=()=>inc($('incTitle').value,$('incSeverity').value,$('incStatus').value,$('incNotes').value);$('incDemo').onclick=()=>inc('Sample: repeated failed logins','Medium','Investigating','Training example: review source IP and account controls.');$('riskSave').onclick=()=>risk($('riskTitle').value,$('riskLevel').value,$('riskControl').value,$('riskAction').value);$('riskDemo').onclick=()=>risk('Sample: MFA missing','High','Identity access control','Enable MFA on the training account.');$('incClear').onclick=()=>{if(confirm('Clear all incidents?')){localStorage.removeItem('msd31_inc');render()}};$('riskClear').onclick=()=>{if(confirm('Clear all findings?')){localStorage.removeItem('msd31_risk');render()}};
-function report(){let a=get('msd31_inc'),b=get('msd31_risk');return `MIKE'S SENTINEL DESK 3.1\nSECURITY SUMMARY\nGenerated: ${new Date().toLocaleString()}\n\nINCIDENTS (${a.length})\n${a.map((x,i)=>`${i+1}. ${x.title} [${x.severity} / ${x.status}]\nNotes: ${x.notes}\nDate: ${x.date}`).join('\n\n')||'None'}\n\nRISK FINDINGS (${b.length})\n${b.map((x,i)=>`${i+1}. ${x.title} [${x.level}]\nControl: ${x.control}\nRemediation: ${x.action}\nDate: ${x.date}`).join('\n\n')||'None'}\n\nEducational prototype; validate all findings independently.`}$('reportBtn').onclick=()=>show('reportOut',report());$('downloadBtn').onclick=()=>{let u=URL.createObjectURL(new Blob([report()],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='sentinel-security-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};render();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mike's Sentinel Desk 3.2</title>
+  <style>
+    :root{color-scheme:dark;--bg:#091421;--card:#112338;--edge:#345269;--mint:#62e7cb;--text:#ecf6ff;--muted:#abc2d4;--warn:#ffc66d;--danger:#ff8f8f}
+    *{box-sizing:border-box}
+    body{margin:0;font:16px/1.55 Segoe UI,system-ui,sans-serif;background:radial-gradient(circle at 90% 0,#1b4252,var(--bg) 55%);color:var(--text)}
+    header{border-bottom:1px solid var(--edge);padding:20px max(18px,calc((100vw - 1150px)/2));color:var(--mint);font-size:1.4rem;font-weight:800}
+    main{max-width:1150px;margin:auto;padding:30px 18px 65px}
+    h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.1;margin:10px 0}h1 span{color:var(--mint)}p{color:var(--muted)}
+    .pill{color:var(--mint);font-size:.8rem;border:1px solid #4b8c80;border-radius:30px;padding:5px 12px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:25px 0}
+    .stat,.nav,.panel{background:var(--card);border:1px solid var(--edge);border-radius:13px;padding:18px}
+    .stat strong{font-size:1.7rem;color:var(--mint);display:block}.stat small{color:var(--muted)}
+    .layout{display:grid;grid-template-columns:240px 1fr;gap:18px}.nav{align-self:start}
+    .nav button{width:100%;display:block;text-align:left;background:transparent;border:1px solid transparent;border-radius:8px;color:var(--text);padding:11px;cursor:pointer}
+    .nav button.active,.nav button:hover{background:#204355;border-color:#3c776e;color:var(--mint)}
+    section.tool{display:none}section.tool.active{display:block}h2{margin:0}label{display:block;margin:13px 0 5px;font-weight:600}
+    textarea,input,select{width:100%;padding:11px;border-radius:8px;border:1px solid #48697d;background:#071725;color:var(--text);font:inherit}
+    textarea{min-height:110px;resize:vertical}input[type=checkbox]{width:auto}
+    .action{border:0;background:var(--mint);color:#06261e;font-weight:800;border-radius:8px;padding:11px 15px;margin:12px 8px 0 0;cursor:pointer}
+    .secondary{background:#294559;color:var(--text);border:1px solid #537588}.danger{background:#5d3038;color:#fff1f1;border:1px solid #98606a}
+    pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#061320;border:1px solid #345065;border-radius:8px;padding:14px;min-height:55px;color:#bff7e9}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .notice{border-left:4px solid var(--warn);background:#1d2b31;padding:12px 14px;color:#dfedee}.notice strong{color:var(--warn)}
+    footer{margin-top:28px;color:var(--muted);font-size:.85rem}
+    button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid white;outline-offset:2px}
+    .badge{display:inline-block;padding:2px 8px;border-radius:20px;border:1px solid #58778c;margin:2px;font-size:.78rem}
+    @media(max-width:720px){.layout,.stats,.row,.row3{grid-template-columns:1fr}.nav{display:grid;grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+<header>◈ MIKE'S SENTINEL DESK 3.2</header>
+<main>
+  <div class="pill">LOCAL-FIRST • DEFENSIVE • GRC-READY</div>
+  <h1>Investigate. Document.<br><span>Strengthen security.</span></h1>
+  <p>Browser-based security utilities and structured incident-response records. No malware inspection, file execution, or external requests.</p>
+  <div class="stats">
+    <div class="stat"><strong>10</strong><small>Interactive modules</small></div>
+    <div class="stat"><strong id="ic">0</strong><small>Saved incidents</small></div>
+    <div class="stat"><strong id="rc">0</strong><small>Saved risk findings</small></div>
+  </div>
+  <div class="layout">
+    <nav class="nav" aria-label="Modules">
+      <button class="active" data-tab="home">◈ Dashboard</button>
+      <button data-tab="hash">01 / SHA-256 Hash</button>
+      <button data-tab="logs">02 / Log Triage</button>
+      <button data-tab="ioc">03 / IOC Formatter</button>
+      <button data-tab="cidr">04 / Subnet Calculator</button>
+      <button data-tab="headers">05 / HTTP Headers</button>
+      <button data-tab="json">06 / JSON Formatter</button>
+      <button data-tab="password">07 / Password Maker</button>
+      <button data-tab="incidents">08 / Incident Tracker</button>
+      <button data-tab="risks">09 / Risk Register</button>
+      <button data-tab="report">10 / Report Builder</button>
+    </nav>
+    <div class="panel">
+      <section class="tool active" id="home">
+        <h2>GRC Incident Workbench</h2>
+        <p>Version 3.2 adds structured incident metadata, timeline, evidence, risk scoring, control mappings, and remediation review.</p>
+        <pre>Recommended workflow:
+1. Record the incident and affected scope.
+2. Add timestamps and key investigative events.
+3. Reference evidence and remediation actions.
+4. Map findings to controls and approve the report.
+5. Export a copy and validate it independently.</pre>
+        <p class="notice"><strong>Data handling:</strong> Records use unencrypted browser storage. Use fictional or sanitized data and do not treat this prototype as a system of record.</p>
+      </section>
+
+      <section class="tool" id="hash"><h2>SHA-256 Hash Calculator</h2><p>Calculate the SHA-256 fingerprint of text or a selected local file. Maximum file size: 20 MB.</p>
+        <label for="hashText">Text to hash</label><textarea id="hashText" placeholder="Hello Sentinel Desk"></textarea><button class="action" id="hashTextBtn">Hash text</button>
+        <label for="hashFile">Or select a harmless file</label><input type="file" id="hashFile"><button class="action secondary" id="hashFileBtn">Hash selected file</button><pre id="hashOut" aria-live="polite">SHA-256 result appears here.</pre>
+      </section>
+
+      <section class="tool" id="logs"><h2>Log Triage</h2><p>Simple keyword counts for sanitized logs, not a SIEM.</p>
+        <label for="logIn">Log lines</label><textarea id="logIn" placeholder="Failed password for user admin"></textarea><button class="action" id="logBtn">Analyze logs</button><button class="action secondary" id="logDemo">Load demo</button><pre id="logOut" aria-live="polite">Results appear here.</pre>
+      </section>
+      <section class="tool" id="ioc"><h2>IOC Defang / Refang</h2><label for="iocIn">Indicators</label><textarea id="iocIn" placeholder="https://example.com"></textarea><button class="action" id="defang">Defang</button><button class="action secondary" id="refang">Refang</button><pre id="iocOut" aria-live="polite">Results appear here.</pre></section>
+      <section class="tool" id="cidr"><h2>IPv4 Subnet Calculator</h2><label for="cidrIn">IPv4/CIDR</label><input id="cidrIn" value="192.168.1.105/24"><button class="action" id="cidrBtn">Calculate</button><pre id="cidrOut" aria-live="polite">Results appear here.</pre></section>
+      <section class="tool" id="headers"><h2>HTTP Security Header Review</h2><p>Presence checks only. A present header may still be insecurely configured.</p><label for="headerIn">Response headers</label><textarea id="headerIn" placeholder="content-security-policy: default-src 'self'"></textarea><button class="action" id="headerBtn">Review</button><pre id="headerOut" aria-live="polite">Results appear here.</pre></section>
+      <section class="tool" id="json"><h2>JSON Validator & Formatter</h2><label for="jsonIn">JSON</label><textarea id="jsonIn" placeholder='{"event":"login"}'></textarea><button class="action" id="jsonBtn">Validate & format</button><pre id="jsonOut" aria-live="polite">Results appear here.</pre></section>
+      <section class="tool" id="password"><h2>Secure Password Generator</h2><label for="passLen">Length (12–64)</label><input id="passLen" type="number" min="12" max="64" value="20"><label><input type="checkbox" id="symbols" checked> Include symbols</label><button class="action" id="passBtn">Generate</button><pre id="passOut" aria-live="polite">Result appears here.</pre></section>
+
+      <section class="tool" id="incidents">
+        <h2>Structured Incident Record</h2>
+        <div class="row">
+          <div><label for="incTitle">Incident title *</label><input id="incTitle" maxlength="140" placeholder="Suspicious sign-in"></div>
+          <div><label for="incId">Incident ID</label><input id="incId" placeholder="INC-2026-001"></div>
+        </div>
+        <div class="row3">
+          <div><label for="incSeverity">Severity</label><select id="incSeverity"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></div>
+          <div><label for="incStatus">Status</label><select id="incStatus"><option>Open</option><option>Investigating</option><option>Contained</option><option>Eradicated</option><option>Recovered</option><option>Closed</option></select></div>
+          <div><label for="incType">Incident type</label><select id="incType"><option>Identity</option><option>Malware</option><option>Unauthorized access</option><option>Data exposure</option><option>Availability</option><option>Fraud</option><option>Other</option></select></div>
+        </div>
+        <div class="row">
+          <div><label for="incDetected">Detected at</label><input id="incDetected" type="datetime-local"></div>
+          <div><label for="incOccurred">Occurrence window start</label><input id="incOccurred" type="datetime-local"></div>
+        </div>
+        <div class="row">
+          <div><label for="incOwner">Incident owner</label><input id="incOwner" placeholder="Security operations"></div>
+          <div><label for="incSource">Detection source</label><input id="incSource" placeholder="Identity provider alert"></div>
+        </div>
+        <label for="incScope">Affected users, systems, and business services</label><textarea id="incScope" placeholder="Document the confirmed and suspected scope; mark assumptions as unconfirmed."></textarea>
+        <label for="incSummary">Executive summary</label><textarea id="incSummary" placeholder="State what happened, impact, current status, and key next action."></textarea>
+        <label for="incNotes">Technical findings and investigative notes</label><textarea id="incNotes" placeholder="Include confirmed facts separately from hypotheses."></textarea>
+        <label for="incTimeline">Timeline (one event per line)</label><textarea id="incTimeline" placeholder="2026-12-22 10:15 | Identity provider | MFA prompt rejected"></textarea>
+        <div class="row">
+          <div><label for="incEvidence">Evidence references</label><textarea id="incEvidence" placeholder="E001 | auth-log.txt | SHA-256: unknown"></textarea></div>
+          <div><label for="incActions">Containment and remediation actions</label><textarea id="incActions" placeholder="Reset account; revoke sessions; review sign-ins"></textarea></div>
+        </div>
+        <div class="row">
+          <div><label for="incRoot">Root cause / contributing factors</label><textarea id="incRoot" placeholder="Unknown pending evidence, or document validated cause."></textarea></div>
+          <div><label for="incControls">Control references</label><input id="incControls" placeholder="NIST CSF DE.CM-3; ISO 27001 A.8.15"></div>
+        </div>
+        <div class="row3">
+          <div><label for="incImpact">Impact rating (1–5)</label><input id="incImpact" type="number" min="1" max="5" value="3"></div>
+          <div><label for="incLikelihood">Likelihood (1–5)</label><input id="incLikelihood" type="number" min="1" max="5" value="3"></div>
+          <div><label for="incResidual">Residual risk</label><select id="incResidual"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></div>
+        </div>
+        <div class="row">
+          <div><label for="incReviewer">Reviewer</label><input id="incReviewer" placeholder="Name or role"></div>
+          <div><label for="incClassification">Classification</label><select id="incClassification"><option>Internal</option><option selected>Confidential</option><option>Restricted</option></select></div>
+        </div>
+        <button class="action" id="incSave">Save incident</button><button class="action secondary" id="incDemo">Add sample</button>
+        <pre id="incOut" aria-live="polite">No incidents saved.</pre>
+        <button class="action danger" id="incClear">Clear incidents</button>
+      </section>
+
+      <section class="tool" id="risks">
+        <h2>Risk & Remediation Register</h2>
+        <div class="row"><div><label for="riskTitle">Finding *</label><input id="riskTitle" maxlength="140" placeholder="Missing MFA"></div><div><label for="riskLevel">Inherent risk</label><select id="riskLevel"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></div></div>
+        <div class="row"><div><label for="riskControl">Control reference</label><input id="riskControl" placeholder="NIST CSF PR.AA-3"></div><div><label for="riskOwner">Remediation owner</label><input id="riskOwner" placeholder="Identity team"></div></div>
+        <label for="riskAction">Remediation action</label><textarea id="riskAction"></textarea>
+        <div class="row"><div><label for="riskDue">Target date</label><input id="riskDue" type="date"></div><div><label for="riskStatus">Status</label><select id="riskStatus"><option>Open</option><option>Planned</option><option>In progress</option><option>Pending validation</option><option>Closed</option></select></div></div>
+        <label for="riskEvidence">Closure evidence</label><textarea id="riskEvidence" placeholder="Describe policy, configuration, screenshot, or test record."></textarea>
+        <button class="action" id="riskSave">Save finding</button><button class="action secondary" id="riskDemo">Add sample</button><pre id="riskOut" aria-live="polite">No findings saved.</pre><button class="action danger" id="riskClear">Clear findings</button>
+      </section>
+
+      <section class="tool" id="report">
+        <h2>GRC Incident Report</h2>
+        <p>Generate a structured text report from saved records. Confirm facts, timestamps, scope, and approvals before distribution.</p>
+        <label for="reportType">Report view</label><select id="reportType"><option value="combined">Combined executive and technical report</option><option value="executive">Executive summary</option><option value="technical">Technical incident report</option><option value="grc">GRC risk and control report</option></select>
+        <button class="action" id="reportBtn">Generate report</button><button class="action secondary" id="downloadBtn">Download .txt</button><button class="action secondary" id="printBtn">Print / save PDF</button>
+        <pre id="reportOut" aria-live="polite">Generate a report to preview it.</pre>
+      </section>
+    </div>
+  </div>
+  <footer>Mike's Sentinel Desk 3.2 • Educational prototype • No live monitoring, malware detection, network scanning, or server-side storage.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),show=(id,t)=>$(id).textContent=t;
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
+
+async function sha(data){if(!globalThis.crypto?.subtle)throw Error('SHA-256 needs HTTPS or localhost.');return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('')}
+$('hashTextBtn').onclick=async()=>{try{show('hashOut',await sha(new TextEncoder().encode($('hashText').value)))}catch(e){show('hashOut',e.message)}};
+$('hashFileBtn').onclick=async()=>{const f=$('hashFile').files[0];if(!f)return show('hashOut','Select a file first.');if(f.size>20*1024*1024)return show('hashOut','File exceeds 20 MB limit.');try{show('hashOut',`File: ${f.name}\nSize: ${f.size} bytes\nSHA-256: ${await sha(await f.arrayBuffer())}\n\nA hash does not determine whether a file is safe.`)}catch(e){show('hashOut',e.message)}};
+
+function analyze(){const lines=$('logIn').value.split(/\r?\n/).filter(x=>x.trim());if(!lines.length)return show('logOut','Paste logs first.');const rules=[['Authentication failures',/failed password|login failed|authentication failure|invalid user/i],['Access denied',/access denied|permission denied|403 forbidden/i],['Errors',/\berror\b|\bexception\b|\bfatal\b/i],['Successful sign-ins',/login success|accepted password|authentication succeeded/i]];const hits=lines.filter(x=>rules.slice(0,3).some(([,r])=>r.test(x))).slice(0,8);show('logOut',`Lines analyzed: ${lines.length}\n`+rules.map(([n,r])=>`${n}: ${lines.filter(x=>r.test(x)).length}`).join('\n')+'\n\nSample flagged lines:\n'+(hits.join('\n')||'None')+'\n\nKeyword matches require manual review.')}
+$('logBtn').onclick=analyze;$('logDemo').onclick=()=>{$('logIn').value='Failed password for admin\nFailed password for admin\npermission denied\nERROR connection timeout\nlogin success';analyze()};
+$('defang').onclick=()=>show('iocOut',$('iocIn').value.replace(/https?:\/\//gi,m=>m.replace(':','[:]')).replace(/\./g,'[.]').replace(/@/g,'[@]')||'Enter indicators.');
+$('refang').onclick=()=>show('iocOut',$('iocIn').value.replace(/\[\.\]/g,'.').replace(/\[:\]/g,':').replace(/\[@\]/g,'@')||'Enter indicators.');
+
+function num(s){const a=s.split('.');if(a.length!==4||a.some(v=>!/^(0|[1-9]\d{0,2})$/.test(v)||+v>255))throw Error('Invalid IPv4 address.');return a.reduce((n,v)=>((n<<8)>>>0)+Number(v),0)>>>0}
+function ip(n){return [24,16,8,0].map(s=>(n>>>s)&255).join('.')}
+$('cidrBtn').onclick=()=>{try{const a=$('cidrIn').value.trim().split('/');if(a.length!==2||!/^(0|[1-9]\d?)$/.test(a[1])||+a[1]>32)throw Error('Use IPv4/CIDR, for example 192.168.1.10/24.');const p=+a[1],mask=p===0?0:(0xffffffff<<(32-p))>>>0,n=(num(a[0])&mask)>>>0,b=(n|(~mask>>>0))>>>0,total=2**(32-p);show('cidrOut',`Network: ${ip(n)}/${p}\nMask: ${ip(mask)}\nBroadcast: ${ip(b)}\nTotal: ${total.toLocaleString()}\nUsable: ${(p>=31?total:total-2).toLocaleString()}\nRange: ${ip(p>=31?n:n+1)} to ${ip(p>=31?b:b-1)}`)}catch(e){show('cidrOut',e.message)}};
+$('headerBtn').onclick=()=>{const m=new Map();for(const line of $('headerIn').value.split(/\r?\n/)){const i=line.indexOf(':');if(i>0)m.set(line.slice(0,i).trim().toLowerCase(),line.slice(i+1).trim())}if(!m.size)return show('headerOut','Paste response headers first.');show('headerOut',['content-security-policy','strict-transport-security','x-content-type-options','referrer-policy','permissions-policy'].map(k=>(m.has(k)?'PRESENT':'NOT FOUND')+' | '+k+(m.has(k)?'\n  '+m.get(k):'')).join('\n\n')+'\n\nPresence alone does not prove secure configuration.')};
+$('jsonBtn').onclick=()=>{try{show('jsonOut',JSON.stringify(JSON.parse($('jsonIn').value),null,2))}catch(e){show('jsonOut','Invalid JSON: '+e.message)}};
+
+function rnd(n){const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}
+$('passBtn').onclick=()=>{const n=Number($('passLen').value);if(!Number.isInteger(n)||n<12||n>64)return show('passOut','Choose a whole number between 12 and 64.');try{const g=['abcdefghijkmnopqrstuvwxyz','ABCDEFGHJKLMNPQRSTUVWXYZ','23456789'];if($('symbols').checked)g.push('!@#$%^&*_-+=?');const pool=g.join(''),a=g.map(x=>x[rnd(x.length)]);while(a.length<n)a.push(pool[rnd(pool.length)]);for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}show('passOut',a.join(''))}catch(e){show('passOut','Secure random generation unavailable: '+e.message)}};
+
+const get=k=>{try{const x=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(x)?x:[]}catch{return []}};
+const put=(k,x)=>{try{localStorage.setItem(k,JSON.stringify(x));return true}catch{return false}};
+function normalizeIncidents(items){return items.map((x,i)=>({id:x.id||`INC-LEGACY-${i+1}`,title:x.title||'Untitled incident',severity:x.severity||'Medium',status:x.status||'Open',type:x.type||'Other',detected:x.detected||'',occurred:x.occurred||'',owner:x.owner||'',source:x.source||'',scope:x.scope||'',summary:x.summary||'',notes:x.notes||x.note||'',timeline:x.timeline||'',evidence:x.evidence||'',actions:x.actions||'',root:x.root||'Unknown',controls:x.controls||'',impact:Number(x.impact)||3,likelihood:Number(x.likelihood)||3,residual:x.residual||'Medium',reviewer:x.reviewer||'',classification:x.classification||'Confidential',date:x.date||''}))}
+function render(){
+  const a=normalizeIncidents(get('msd31_inc')),b=get('msd31_risk');$('ic').textContent=a.length;$('rc').textContent=b.length;
+  show('incOut',a.length?a.map((x,i)=>`${i+1}. ${x.id} — ${x.title}\nClassification: ${x.classification} | Severity: ${x.severity} | Risk score: ${x.impact*x.likelihood} | Status: ${x.status}\nOwner: ${x.owner||'Not assigned'} | Detected: ${x.detected||'Unknown'}\nSummary: ${x.summary||'Not provided'}\n${x.notes?`Notes: ${x.notes}\n`:''}Recorded: ${x.date||'Unknown'}`).join('\n\n'):'No incidents saved.');
+  show('riskOut',b.length?b.map((x,i)=>`${i+1}. ${x.title} | ${x.level} | ${x.status||'Open'}\nControl: ${x.control||'Not mapped'}\nOwner: ${x.owner||'Not assigned'} | Due: ${x.due||'Not set'}\nAction: ${x.action}\nClosure evidence: ${x.evidence||'Pending'}\n${x.date||''}`).join('\n\n'):'No findings saved.');
+}
+function inc(){
+  const title=$('incTitle').value.trim();if(!title)return show('incOut','Enter an incident title.');
+  const impact=Number($('incImpact').value),likelihood=Number($('incLikelihood').value);
+  if(!Number.isInteger(impact)||!Number.isInteger(likelihood)||impact<1||impact>5||likelihood<1||likelihood>5)return show('incOut','Impact and likelihood must be whole numbers from 1 to 5.');
+  const record={id:$('incId').value.trim()||`INC-${new Date().getFullYear()}-${String(Date.now()).slice(-6)}`,title,titleLegacy:title,severity:$('incSeverity').value,status:$('incStatus').value,type:$('incType').value,detected:$('incDetected').value,occurred:$('incOccurred').value,owner:$('incOwner').value.trim(),source:$('incSource').value.trim(),scope:$('incScope').value.trim(),summary:$('incSummary').value.trim(),notes:$('incNotes').value.trim(),timeline:$('incTimeline').value.trim(),evidence:$('incEvidence').value.trim(),actions:$('incActions').value.trim(),root:$('incRoot').value.trim()||'Unknown pending validation',controls:$('incControls').value.trim(),impact,likelihood,residual:$('incResidual').value,reviewer:$('incReviewer').value.trim(),classification:$('incClassification').value,date:new Date().toLocaleString()};
+  const a=get('msd31_inc');a.unshift(record);if(!put('msd31_inc',a))return show('incOut','Browser storage unavailable.');render();
+  ['incTitle','incId','incOwner','incSource','incScope','incSummary','incNotes','incTimeline','incEvidence','incActions','incRoot','incControls','incReviewer'].forEach(id=>$(id).value='');
+  show('incOut','Incident saved locally.');
+}
+$('incSave').onclick=inc;
+$('incDemo').onclick=()=>{const now=new Date();const iso=x=>new Date(now.getTime()+x*60000).toISOString().slice(0,16);$('incId').value='INC-2026-DEMO-001';$('incTitle').value='Sample: repeated failed sign-ins';$('incSeverity').value='Medium';$('incStatus').value='Investigating';$('incType').value='Identity';$('incDetected').value=iso(-20);$('incOccurred').value=iso(-45);$('incOwner').value='Security operations';$('incSource').value='Training identity provider alert';$('incScope').value='One fictional training account and one simulated application.';$('incSummary').value='Repeated authentication failures were detected for a training account. Scope and impact remain under review.';$('incNotes').value='Training scenario only. Source address and account activity require validation.';$('incTimeline').value=`${iso(-45)} | Identity provider | First failed sign-in\n${iso(-20)} | Detection system | Alert generated`;$('incEvidence').value='E001 | sanitized-auth-log.txt | SHA-256: pending collection record';$('incActions').value='Reset test account; review active sessions; confirm MFA enforcement.';$('incRoot').value='Unknown pending validation';$('incControls').value='NIST CSF PR.AA-3; ISO 27001 A.8.5';$('incImpact').value='3';$('incLikelihood').value='3';$('incResidual').value='Medium';$('incReviewer').value='GRC reviewer';inc()};
+$('incClear').onclick=()=>{if(confirm('Clear all incident records?')){localStorage.removeItem('msd31_inc');render()}};
+
+function risk(){const title=$('riskTitle').value.trim();if(!title)return show('riskOut','Enter a finding title.');
+const record={title,level:$('riskLevel').value,control:$('riskControl').value.trim(),owner:$('riskOwner').value.trim(),action:$('riskAction').value.trim(),due:$('riskDue').value,status:$('riskStatus').value,evidence:$('riskEvidence').value.trim(),date:new Date().toLocaleString()};
+const b=get('msd31_risk');b.unshift(record);if(!put('msd31_risk',b))return show('riskOut','Browser storage unavailable.');render();$('riskTitle').value='';$('riskControl').value='';$('riskOwner').value='';$('riskAction').value='';$('riskEvidence').value='';show('riskOut','Finding saved locally.');
+}
+$('riskSave').onclick=risk;
+$('riskDemo').onclick=()=>{$('riskTitle').value='Sample: MFA missing';$('riskLevel').value='High';$('riskControl').value='NIST CSF PR.AA-3';$('riskOwner').value='Identity team';$('riskAction').value='Enable MFA for the training account and verify policy coverage.';$('riskDue').value=new Date(Date.now()+14*86400000).toISOString().slice(0,10);$('riskStatus').value='In progress';$('riskEvidence').value='Pending validation';risk()};
+$('riskClear').onclick=()=>{if(confirm('Clear all risk findings?')){localStorage.removeItem('msd31_risk');render()}};
+
+function report(){
+  const incidents=normalizeIncidents(get('msd31_inc')),risks=get('msd31_risk'),view=$('reportType').value;
+  const header=`MIKE'S SENTINEL DESK 3.2\nGRC INCIDENT REPORT\nGenerated: ${new Date().toLocaleString()}\nClassification: CONFIDENTIAL / ORGANIZATION-SPECIFIC\n\n`;
+  const incidentSection=incidents.length?incidents.map((x,i)=>`${i+1}. ${x.id} — ${x.title}
+Type: ${x.type}
+Status / Severity: ${x.status} / ${x.severity}
+Detected: ${x.detected||'Unknown'} | Occurrence start: ${x.occurred||'Unknown'}
+Owner / Source: ${x.owner||'Unassigned'} / ${x.source||'Unknown'}
+Scope: ${x.scope||'Not provided'}
+Executive summary: ${x.summary||'Not provided'}
+Technical findings: ${x.notes||'Not provided'}
+Timeline:\n${x.timeline||'Not provided'}
+Evidence references:\n${x.evidence||'Not provided'}
+Actions:\n${x.actions||'Not provided'}
+Root cause / factors: ${x.root||'Unknown pending validation'}
+Control references: ${x.controls||'Not mapped'}
+Impact / Likelihood / Risk score: ${x.impact} / ${x.likelihood} / ${x.impact*x.likelihood}
+Residual risk: ${x.residual}
+Reviewer / Approval: ${x.reviewer||'Pending'} / Not approved in this local prototype
+Classification: ${x.classification}
+Recorded: ${x.date||'Unknown'}`).join('\n\n'):'None';
+  const riskSection=risks.length?risks.map((x,i)=>`${i+1}. ${x.title} [${x.level}] | ${x.status||'Open'}
+Control: ${x.control||'Not mapped'}
+Owner: ${x.owner||'Unassigned'} | Target date: ${x.due||'Not set'}
+Remediation: ${x.action||'Not provided'}
+Closure evidence: ${x.evidence||'Pending'}
+Recorded: ${x.date||'Unknown'}`).join('\n\n'):'None';
+  const executive=`EXECUTIVE SUMMARY\nIncidents recorded: ${incidents.length}\nOpen or active incidents: ${incidents.filter(x=>x.status!=='Closed').length}\nCritical or high severity incidents: ${incidents.filter(x=>x.severity==='Critical'||x.severity==='High').length}\nRisk findings: ${risks.length}\n\nKey information and material impact must be validated by incident leadership before external distribution.\n`;
+  const technical=`TECHNICAL INCIDENT REPORT\n${incidentSection}\n`;
+  const grc=`GRC RISK AND CONTROL REPORT\nRisk findings (${risks.length})\n${riskSection}\n\nControl and remediation gaps require independent assessment and approval.\n`;
+  let body='';
+  if(view==='executive')body=executive;
+  else if(view==='technical')body=technical;
+  else if(view==='grc')body=grc;
+  else body=`${executive}\n${technical}\n${grc}`;
+  return `${header}${body}\nDISTRIBUTION NOTICE\nThis educational report is generated from local browser records. Verify all facts and evidence independently. Browser storage is unencrypted and has no immutable audit trail.\n`;
+}
+$('reportBtn').onclick=()=>show('reportOut',report());
+$('downloadBtn').onclick=()=>{const u=URL.createObjectURL(new Blob([report()],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='sentinel-grc-incident-report.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+$('printBtn').onclick=()=>{const w=window.open('','_blank','noopener,noreferrer');if(!w)return show('reportOut','The browser blocked the print window.');w.document.title='GRC Incident Report';w.document.body.innerHTML='<pre style="white-space:pre-wrap;font-family:Segoe UI,sans-serif">'+report().replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]))+'</pre>';w.onload=()=>w.print()};
+render();
+</script>
+</body>
+</html>
