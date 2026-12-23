@@ -29,6 +29,13 @@
     footer{margin-top:28px;color:var(--muted);font-size:.85rem}
     button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid white;outline-offset:2px}
     .badge{display:inline-block;padding:2px 8px;border-radius:20px;border:1px solid #58778c;margin:2px;font-size:.78rem}
+    #printReport{display:none}
+    @media print{
+      @page{margin:.6in}
+      body{background:#fff!important;color:#111!important;font:12pt/1.45 "Segoe UI",Arial,sans-serif}
+      body>header,body>main{display:none!important}
+      #printReport{display:block!important;white-space:pre-wrap;overflow-wrap:anywhere;font-family:"Segoe UI",Arial,sans-serif}
+    }
     @media(max-width:720px){.layout,.stats,.row,.row3{grid-template-columns:1fr}.nav{display:grid;grid-template-columns:repeat(2,1fr)}}
   </style>
 </head>
@@ -150,6 +157,7 @@
   </div>
   <footer>Mike's Sentinel Desk 3.2 • Educational prototype • No live monitoring, malware detection, network scanning, or server-side storage.</footer>
 </main>
+<pre id="printReport"></pre>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),show=(id,t)=>$(id).textContent=t;
@@ -244,21 +252,8 @@ $('downloadBtn').onclick=()=>{const u=URL.createObjectURL(new Blob([report()],{t
 $('printBtn').onclick=()=>{
   const text=report();
   show('reportOut',text);
-  const escapeHtml=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const iframe=document.createElement('iframe');
-  iframe.setAttribute('title','Printable GRC incident report');
-  iframe.setAttribute('aria-hidden','true');
-  iframe.style.cssText='position:fixed;left:-10000px;top:0;width:8.5in;height:11in;border:0;';
-  const remove=()=>iframe.remove();
-  const printFrame=()=>{
-    if(!iframe.contentWindow)return remove();
-    iframe.contentWindow.addEventListener('afterprint',remove,{once:true});
-    iframe.contentWindow.focus();
-    iframe.contentWindow.print();
-  };
-  iframe.onload=()=>setTimeout(printFrame,100);
-  iframe.srcdoc=`<!doctype html><html><head><meta charset="utf-8"><title>GRC Incident Report</title><style>@page{margin:.6in}body{margin:0;color:#111;font:12pt/1.45 "Segoe UI",Arial,sans-serif}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:"Segoe UI",Arial,sans-serif;margin:0}</style></head><body><pre>${escapeHtml(text)}</pre></body></html>`;
-  document.body.appendChild(iframe);
+  $('printReport').textContent=text;
+  window.print();
 };
 render();
 </script>
