@@ -11,12 +11,12 @@
 - **JSON formatter and password generator:** Validate event data and create random passwords.
 - **Incident tracker and risk register:** Record investigations, control gaps, and remediation notes.
 - **Structured incident tracker:** Capture incident ID, classification, timeline, scope, evidence, controls, root-cause status, owners, reviewers, and risk scores.
-- **GRC report builder:** Export executive, technical, combined, or risk/control reports as text, printable output, or PDF through the browser print dialog.
+- **GRC report builder:** Export executive, technical, combined, or risk/control reports as text or PDF through the browser print dialog.
 
 ## Try it
 
 1. Open `index.html` in a browser, preferably over HTTPS or localhost for SHA-256 support.
-2. Choose a tool from the sidebar.
+2. Follow the SOC workflow stages in the primary navigation or open a utility from Security Tools.
 3. Use fictional or sanitized data. Try **Log Triage → Load demo** or **Incident Tracker → Add sample**.
 4. Generate a report from your saved sample records.
 

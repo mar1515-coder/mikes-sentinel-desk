@@ -16,8 +16,18 @@
     .stat,.nav,.panel{background:var(--card);border:1px solid var(--edge);border-radius:13px;padding:18px}
     .stat strong{font-size:1.7rem;color:var(--mint);display:block}.stat small{color:var(--muted)}
     .layout{display:grid;grid-template-columns:240px 1fr;gap:18px}.nav{align-self:start}
+    .nav-heading{margin:2px 8px 7px;color:var(--mint);font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    .nav-heading.secondary-heading{margin-top:18px;border-top:1px solid var(--edge);padding-top:16px}
     .nav button{width:100%;display:block;text-align:left;background:transparent;border:1px solid transparent;border-radius:8px;color:var(--text);padding:11px;cursor:pointer}
     .nav button.active,.nav button:hover{background:#204355;border-color:#3c776e;color:var(--mint)}
+    .nav button span.stage-number{display:inline-grid;place-items:center;width:28px;height:28px;margin-right:7px;border-radius:50%;border:1px solid #58778c;font-size:.75rem;color:var(--muted)}
+    .nav button.active span.stage-number{background:var(--mint);border-color:var(--mint);color:#06261e}
+    .workflow-progress{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;margin:0 0 18px}
+    .workflow-progress strong{font-size:.82rem;color:var(--mint);white-space:nowrap}
+    .progress-track{height:7px;border-radius:20px;background:#071725;border:1px solid #345065;overflow:hidden}
+    .progress-track span{display:block;height:100%;border-radius:20px;background:var(--mint)}
+    .stage-actions{display:flex;justify-content:flex-end;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid var(--edge)}
+    .stage-actions .action{margin:0}
     section.tool{display:none}section.tool.active{display:block}h2{margin:0}label{display:block;margin:13px 0 5px;font-weight:600}
     textarea,input,select{width:100%;padding:11px;border-radius:8px;border:1px solid #48697d;background:#071725;color:var(--text);font:inherit}
     textarea{min-height:110px;resize:vertical}input[type=checkbox]{width:auto}
@@ -46,26 +56,32 @@
   <h1>Investigate. Document.<br><span>Strengthen security.</span></h1>
   <p>Browser-based security utilities and structured incident-response records. No malware inspection, file execution, or external requests.</p>
   <div class="stats">
-    <div class="stat"><strong>10</strong><small>Interactive modules</small></div>
+    <div class="stat"><strong>11</strong><small>Interactive modules</small></div>
     <div class="stat"><strong id="ic">0</strong><small>Saved incidents</small></div>
     <div class="stat"><strong id="rc">0</strong><small>Saved risk findings</small></div>
   </div>
   <div class="layout">
-    <nav class="nav" aria-label="Modules">
-      <button class="active" data-tab="home">◈ Dashboard</button>
-      <button data-tab="hash">01 / SHA-256 Hash</button>
-      <button data-tab="logs">02 / Log Triage</button>
-      <button data-tab="ioc">03 / IOC Formatter</button>
-      <button data-tab="cidr">04 / Subnet Calculator</button>
-      <button data-tab="headers">05 / HTTP Headers</button>
-      <button data-tab="json">06 / JSON Formatter</button>
-      <button data-tab="password">07 / Password Maker</button>
-      <button data-tab="incidents">08 / Incident Tracker</button>
-      <button data-tab="risks">09 / Risk Register</button>
-      <button data-tab="report">10 / Report Builder</button>
+    <nav class="nav" aria-label="Navigation">
+      <div class="nav-heading">SOC Workflow</div>
+      <button class="active" data-tab="home"><span class="stage-number">1</span>Dashboard</button>
+      <button data-tab="incidents"><span class="stage-number">2</span>Incident Record</button>
+      <button data-tab="risks"><span class="stage-number">3</span>Risk &amp; Remediation</button>
+      <button data-tab="report"><span class="stage-number">4</span>Report Builder</button>
+      <div class="nav-heading secondary-heading">Security Tools</div>
+      <button data-tab="hash">SHA-256 Hash</button>
+      <button data-tab="logs">Log Triage</button>
+      <button data-tab="ioc">IOC Formatter</button>
+      <button data-tab="cidr">Subnet Calculator</button>
+      <button data-tab="headers">HTTP Headers</button>
+      <button data-tab="json">JSON Formatter</button>
+      <button data-tab="password">Password Maker</button>
     </nav>
     <div class="panel">
       <section class="tool active" id="home">
+        <div class="workflow-progress" aria-label="SOC workflow progress: stage 1 of 4">
+          <strong>Stage 1 of 4</strong>
+          <div class="progress-track" aria-hidden="true"><span style="width:25%"></span></div>
+        </div>
         <h2>GRC Incident Workbench</h2>
         <p>Version 3.2 adds structured incident metadata, timeline, evidence, risk scoring, control mappings, and remediation review.</p>
         <pre>Recommended workflow:
@@ -75,6 +91,7 @@
 4. Map findings to controls and approve the report.
 5. Export a copy and validate it independently.</pre>
         <p class="notice"><strong>Data handling:</strong> Records use unencrypted browser storage. Use fictional or sanitized data and do not treat this prototype as a system of record.</p>
+        <div class="stage-actions"><button class="action" data-next="incidents">Next: Incident Record</button></div>
       </section>
 
       <section class="tool" id="hash"><h2>SHA-256 Hash Calculator</h2><p>Calculate the SHA-256 fingerprint of text or a selected local file. Maximum file size: 20 MB.</p>
@@ -92,6 +109,10 @@
       <section class="tool" id="password"><h2>Secure Password Generator</h2><label for="passLen">Length (12–64)</label><input id="passLen" type="number" min="12" max="64" value="20"><label><input type="checkbox" id="symbols" checked> Include symbols</label><button class="action" id="passBtn">Generate</button><pre id="passOut" aria-live="polite">Result appears here.</pre></section>
 
       <section class="tool" id="incidents">
+        <div class="workflow-progress" aria-label="SOC workflow progress: stage 2 of 4">
+          <strong>Stage 2 of 4</strong>
+          <div class="progress-track" aria-hidden="true"><span style="width:50%"></span></div>
+        </div>
         <h2>Structured Incident Record</h2>
         <div class="row">
           <div><label for="incTitle">Incident title *</label><input id="incTitle" maxlength="140" placeholder="Suspicious sign-in"></div>
@@ -134,9 +155,14 @@
         <button class="action" id="incSave">Save incident</button><button class="action secondary" id="incDemo">Add sample</button>
         <pre id="incOut" aria-live="polite">No incidents saved.</pre>
         <button class="action danger" id="incClear">Clear incidents</button>
+        <div class="stage-actions"><button class="action" data-next="risks">Next: Risk &amp; Remediation</button></div>
       </section>
 
       <section class="tool" id="risks">
+        <div class="workflow-progress" aria-label="SOC workflow progress: stage 3 of 4">
+          <strong>Stage 3 of 4</strong>
+          <div class="progress-track" aria-hidden="true"><span style="width:75%"></span></div>
+        </div>
         <h2>Risk & Remediation Register</h2>
         <div class="row"><div><label for="riskTitle">Finding *</label><input id="riskTitle" maxlength="140" placeholder="Missing MFA"></div><div><label for="riskLevel">Inherent risk</label><select id="riskLevel"><option>Low</option><option selected>Medium</option><option>High</option><option>Critical</option></select></div></div>
         <div class="row"><div><label for="riskControl">Control reference</label><input id="riskControl" placeholder="NIST CSF PR.AA-3"></div><div><label for="riskOwner">Remediation owner</label><input id="riskOwner" placeholder="Identity team"></div></div>
@@ -144,14 +170,20 @@
         <div class="row"><div><label for="riskDue">Target date</label><input id="riskDue" type="date"></div><div><label for="riskStatus">Status</label><select id="riskStatus"><option>Open</option><option>Planned</option><option>In progress</option><option>Pending validation</option><option>Closed</option></select></div></div>
         <label for="riskEvidence">Closure evidence</label><textarea id="riskEvidence" placeholder="Describe policy, configuration, screenshot, or test record."></textarea>
         <button class="action" id="riskSave">Save finding</button><button class="action secondary" id="riskDemo">Add sample</button><pre id="riskOut" aria-live="polite">No findings saved.</pre><button class="action danger" id="riskClear">Clear findings</button>
+        <div class="stage-actions"><button class="action" data-next="report">Next: Report Builder</button></div>
       </section>
 
       <section class="tool" id="report">
+        <div class="workflow-progress" aria-label="SOC workflow progress: stage 4 of 4">
+          <strong>Stage 4 of 4</strong>
+          <div class="progress-track" aria-hidden="true"><span style="width:100%"></span></div>
+        </div>
         <h2>GRC Incident Report</h2>
         <p>Generate a structured text report from saved records. Confirm facts, timestamps, scope, and approvals before distribution.</p>
         <label for="reportType">Report view</label><select id="reportType"><option value="combined">Combined executive and technical report</option><option value="executive">Executive summary</option><option value="technical">Technical incident report</option><option value="grc">GRC risk and control report</option></select>
-        <button class="action" id="reportBtn">Generate report</button><button class="action secondary" id="downloadBtn">Download .txt</button><button class="action secondary" id="printBtn">Print / save PDF</button>
+        <button class="action" id="reportBtn">Generate report</button><button class="action secondary" id="downloadBtn">Download .txt</button><button class="action secondary" id="printBtn">Save PDF</button>
         <pre id="reportOut" aria-live="polite">Generate a report to preview it.</pre>
+        <div class="stage-actions"><button class="action secondary" data-next="home">Return to Dashboard</button></div>
       </section>
     </div>
   </div>
@@ -161,7 +193,15 @@
 <script>
 'use strict';
 const $=id=>document.getElementById(id),show=(id,t)=>$(id).textContent=t;
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))}));
+function activateTab(id){
+  const button=document.querySelector(`.nav [data-tab="${id}"]`);
+  if(!button)return;
+  document.querySelectorAll('.nav [data-tab]').forEach(x=>x.classList.toggle('active',x===button));
+  document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('active',x.id===id));
+  if(window.innerWidth<=720)document.querySelector('.panel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+document.querySelectorAll('.nav [data-tab]').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.tab)));
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>activateTab(b.dataset.next)));
 
 async function sha(data){if(!globalThis.crypto?.subtle)throw Error('SHA-256 needs HTTPS or localhost.');return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),x=>x.toString(16).padStart(2,'0')).join('')}
 $('hashTextBtn').onclick=async()=>{try{show('hashOut',await sha(new TextEncoder().encode($('hashText').value)))}catch(e){show('hashOut',e.message)}};
